@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 音樂app指令產生器 v35 | 智慧創作流程 · Joan Miró 網路安全色護眼版</title>
+  <title>AI 音樂app指令產生器 v36 | 智慧創作流程 · Joan Miró 網路安全色護眼版</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <style>
@@ -123,8 +123,7 @@
 
     /* Top Sticky Miró Command Bar */
     .utility-bar {
-      position: sticky;
-      top: 10px;
+      position: static;
       z-index: 90;
       background: var(--bg-panel);
       border: 2px solid var(--border-subtle);
@@ -1405,7 +1404,7 @@
       <span class="brand-dot"></span>
       <div>
         <div class="brand-title-line">
-          <span>AI 音樂app指令產生器 v35</span>
+          <span>AI 音樂app指令產生器 v36</span>
         </div>
       </div>
     </div>
@@ -2819,6 +2818,7 @@
   // 3. APPLICATION STATE & UPLOADED AUDIO STATE
   // =========================================================================
   let state = {
+    intent36: "",
     mode: "lyric_basic",
     step: 1,
     systemId: "mandopop",
@@ -3064,7 +3064,7 @@
           </ul>
         </div>
         <div class="info-card" style="margin-bottom:0; border:1.5px solid var(--miro-blue);">
-          <h4>多媒體分析（v35）</h4><p>兩個高階模式的第 1 步可選音檔、圖片或融合，圖片可多選、預覽、移除。選本機分析不需金鑰；圖片僅量測亮度、色彩與飽和度，音樂為範本建議。Gemini 使用共用金鑰與模型，送出前需同意資料傳輸；融合比例為創作指引。完成後確認套用，至步驟 2–5 編輯及輸出。JSON 保存分析摘要及音樂設定，不保存原始素材或金鑰。手機可直接點選素材及下拉選單。</p><h4>📱 四、手機介面操作說明（iPhone／Android）</h4>
+          <h4>創作意圖智慧導航（v36）</h4><p>在頁首展開創作意圖智慧導航，選擇動機、情境、對象、傳達目的及用途，補充故事與語言。先查看本機推薦，或使用共用 Gemini 金鑰生成完整設計；確認後套用至四大模式之一。已有歌詞會保留；純音樂不生成歌詞。也可複製指令到外部 AI，將回傳 JSON 貼入導航的匯入欄位。手機採單欄或雙欄排列，不使用底部選單。創作意圖隨作品儲存，金鑰不儲存。</p><h4>多媒體分析（v35）</h4><p>兩個高階模式的第 1 步可選音檔、圖片或融合，圖片可多選、預覽、移除。選本機分析不需金鑰；圖片僅量測亮度、色彩與飽和度，音樂為範本建議。Gemini 使用共用金鑰與模型，送出前需同意資料傳輸；融合比例為創作指引。完成後確認套用，至步驟 2–5 編輯及輸出。JSON 保存分析摘要及音樂設定，不保存原始素材或金鑰。手機可直接點選素材及下拉選單。</p><h4>📱 四、手機介面操作說明（iPhone／Android）</h4>
           <p style="font-size:13.5px; margin-bottom:12px;">建議使用 Safari 或 Chrome 開啟已部署的網頁，以直立方向操作。窄螢幕（640px 以下）採用單欄工作區、橫向模式列及底部固定導覽。</p>
           <ol class="guide-step-list">
             <li><strong>開啟選單與工具</strong><br>點擊頂部「☰ 選單」展開主題切換、使用指南 / 指令庫、JSON 匯入匯出、復原、重做、儲存作品及我的作品。點擊「✕ 收合」隱藏工具列。</li>
@@ -7455,5 +7455,35 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
  renderPanel();
 })();
 </script>
+
+<style>
+#intent36{background:var(--bg-panel);border:2px solid var(--border-subtle);border-left:6px solid var(--miro-blue);border-radius:12px;padding:12px;margin:0 0 12px;min-width:0}#intent36>summary{cursor:pointer;font-weight:800;padding:5px;list-style-position:inside}#intent36 .i36grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#intent36 label{display:block;font-weight:600;font-size:13px;min-width:0}#intent36 input,#intent36 select,#intent36 textarea{margin:4px 0 0;width:100%;min-width:0}#intent36 .i36actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#intent36 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;background:var(--bg-card);padding:12px;border-radius:8px;font:inherit}#intent36 .i36wide{grid-column:1/-1}#intent36 button{min-height:44px}#intent36 small{display:block;color:var(--text-secondary)}@media(max-width:640px){#intent36 .i36grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#intent36 .i36actions>*{flex:1 1 44%;justify-content:center}#intent36 select,#intent36 input,#intent36 textarea{font-size:16px!important}#intent36 .i36actions button{white-space:normal} }
+</style>
+<script>
+(function(){
+const lists={reason:'情感表達|自我療癒|回憶紀錄|愛情表達|親情表達|友情表達|祝福他人|鼓勵他人|感恩致謝|信仰表達|故事敘述|紀念追思|娛樂休閒|藝術探索|教育學習|商業宣傳|多媒體創作|社會關懷|夢想與願景|個人成長|其他',scene:'日常生活|清晨|午後咖啡|雨天|深夜獨處|睡前|旅行|運動|生日|婚禮|結婚週年|新生兒誕生|畢業|入學|就業|升遷|退休|搬家|久別重逢|離別|失戀|追思|生病與康復|人生低潮|重新出發|達成夢想|春節|中秋節|聖誕節|跨年|母親節|父親節|情人節|教會聚會|復活節|公司活動|公益活動|故事創作|其他',target:'自己|愛人／伴侶|父母|母親|父親|孩子|家人|朋友|老師|學生|同事|上帝／耶穌|需要安慰的人|想念的人|寵物|社會大眾|顧客|遊戲玩家|故事角色|其他',message:'愛與陪伴|感謝與珍惜|祝福與平安|勇氣與希望|安慰與療癒|道歉與原諒|思念與回憶|歡樂與喜悅|信心與恩典|生命與反思|自由與夢想|知識與智慧|和平與關懷|冒險與奇幻|其他',usage:'自己聆聽|親友贈禮|教會敬拜|個人靈修|生日歌曲|婚禮歌曲|YouTube 影片|短影片|電影配樂|繪本配樂|動畫配樂|遊戲配樂|教育學習|品牌廣告|睡眠冥想|活動音樂|其他',kind:'含歌詞歌曲|純音樂',level:'零基礎（智慧推薦）|初階（手動調整）|高階（專業參數）',lang:'國語|台語|英語|日語|韓語|其他'};
+const labels={reason:'1 為什麼想作曲？',scene:'2 在什麼情境？',target:'3 想作曲給誰？',message:'4 想傳達什麼？',usage:'5 音樂使用場合',kind:'6 作品類型',level:'7 創作層級',lang:'8 演唱語言'};
+const defaults=Object.fromEntries(Object.entries(lists).map(([k,v])=>[k,v.split('|')[0]]));defaults.story='';
+const box=document.createElement('details');box.id='intent36';box.innerHTML='<summary>🧭 創作意圖智慧導航（零基礎／初階／高階）</summary><small>先選擇生活化條件，再推薦音樂。不會在未確認時覆蓋作品。</small><div class="i36grid" id="i36fields"></div><div class="i36actions"><button class="btn-secondary" data-fixed-role="go" id="i36local">本機智慧推薦（免 API）</button><button class="btn-secondary" data-fixed-role="ai" id="i36ai">Gemini 深度設計</button><button class="btn-secondary" data-fixed-role="out" id="i36copy">複製 AI 指令</button><button class="btn-secondary" id="i36chat">開啟 ChatGPT</button><button class="btn-secondary" id="i36gem">開啟 Gemini</button></div><details><summary>共用 Gemini API 設定</summary><div class="i36grid"><label>API Key<input id="i36key" type="password" autocomplete="off" class="text-input" placeholder="沿用多媒體分析金鑰"></label><label>模型<input id="i36model" class="text-input" placeholder="Gemini 模型名稱"></label></div><small>金鑰僅存於本次網頁記憶體。AI 設計會傳送創作意圖至 Google。</small></details><details><summary>外部 AI JSON 回填</summary><textarea id="i36json" class="textarea-input" placeholder="貼上外部 AI 回傳的純 JSON"></textarea><button class="btn-secondary" id="i36import">預覽 JSON 設計</button></details><pre id="i36preview" aria-live="polite">尚未推薦。請先選擇創作條件。</pre><div class="i36actions"><button class="btn-primary" data-fixed-role="go" id="i36apply" disabled>確認套用至音樂工作區</button><button class="btn-secondary" id="i36clear">清除推薦</button></div>';
+document.getElementById('v34-entry').after(box);const $=id=>document.getElementById(id), fields=$('i36fields');let proposal=null,busy=false,last='';
+for(const [k,v] of Object.entries(lists)){let l=document.createElement('label');l.textContent=labels[k];let x=document.createElement('select');x.id='i36_'+k;x.dataset.inlineDropdown='true';v.split('|').forEach(t=>x.add(new Option(t,t)));l.append(x);fields.append(l);}
+let l=document.createElement('label');l.className='i36wide';l.textContent='9 補充故事、對象名稱或自訂條件（選填）';let story=document.createElement('textarea');story.id='i36_story';story.className='textarea-input';story.rows=3;story.maxLength=3000;story.placeholder='例如：想送母親一首溫暖的歌，感謝她多年來的照顧。';l.append(story);fields.append(l);
+function read(){return Object.fromEntries([...Object.keys(lists),'story'].map(k=>[k,$('i36_'+k).value]));}
+function sync(){let x;try{x=JSON.parse(state.intent36||'{}')}catch(e){x={}};for(const k of [...Object.keys(lists),'story']){$('i36_'+k).value=typeof x[k]==='string'&&(k==='story'||lists[k].split('|').includes(x[k]))?x[k]:defaults[k];}last=state.intent36||''; $('i36_lang').disabled=$('i36_kind').value==='純音樂';}
+function invalidate(){proposal=null;$('i36apply').disabled=true;$('i36preview').textContent='條件已修改，請重新推薦。';}
+fields.addEventListener('input',()=>{state.intent36=JSON.stringify(read());last=state.intent36;$('i36_lang').disabled=$('i36_kind').value==='純音樂';invalidate()});fields.addEventListener('change',()=>{state.intent36=JSON.stringify(read());last=state.intent36;invalidate()});
+const oldRender=window.renderPanel;window.renderPanel=function(){oldRender();if((state.intent36||'')!==last){sync();invalidate()}if(document.activeElement!==$('i36key'))$('i36key').value=uploadedAudio.geminiApiKey;if(document.activeElement!==$('i36model'))$('i36model').value=uploadedAudio.geminiModel;};
+$('i36key').oninput=e=>saveApiKey(e.target.value);$('i36model').onchange=e=>saveGeminiModel(e.target.value.trim());box.addEventListener('toggle',()=>{if(box.open){$('i36key').value=uploadedAudio.geminiApiKey;$('i36model').value=uploadedAudio.geminiModel}});
+const profiles=[['療癒|安慰|睡眠|睡前|追思','Ambient piano',60,'平靜、柔和','柔和鋼琴|大提琴|環境合成器','C Major','I - vi - IV - V','soft ambient piano, gentle cello, spacious warm reverb'],['信仰|敬拜|靈修|上帝|耶穌','Contemporary Worship',78,'信心、盼望','原聲平台鋼琴|木吉他|弦樂|鼓組','D Major','I - V - vi - IV','contemporary worship, warm piano, acoustic guitar, gradual uplifting build'],['鼓勵|勇氣|夢想|運動|重新出發','Inspirational Pop Rock',116,'堅定、激昂','電吉他|鋼琴|電貝斯|鼓組','G Major','I - V - vi - IV','inspirational pop rock, driving drums, electric guitar, uplifting chorus'],['生日|祝福|喜悅|慶祝|娛樂|商業','Uplifting Pop',110,'明亮、歡樂','鋼琴|木吉他|貝斯|鼓組','C Major','I - IV - V - vi','bright uplifting pop, catchy rhythmic hooks, warm acoustic guitar'],['電影|繪本|動畫|遊戲|故事|多媒體','Cinematic Soundtrack',86,'詩意、敘事','原聲平台鋼琴|交響弦樂|長笛|大提琴','D Minor','i - VI - III - VII','cinematic storytelling, expressive strings, piano, woodwinds, evolving orchestration'],['教育|知識','Educational Pop',100,'輕快、清晰','鋼琴|木吉他|打擊樂','C Major','I - IV - V','simple memorable educational pop, clear rhythm, acoustic instruments'],['愛情|伴侶|婚禮|思念|離別|回憶','Romantic Ballad',76,'深情、懷念','原聲平台鋼琴|小提琴|木吉他','G Major','I - vi - IV - V','romantic acoustic ballad, expressive violin, intimate piano'],['.*','Warm Acoustic Pop',84,'溫暖、真誠','原聲平台鋼琴|木吉他|弦樂','C Major','I - V - vi - IV','warm acoustic pop, gentle piano, acoustic guitar, expressive strings']];
+function local(){const d=read();const p=profiles.find(p=>new RegExp(p[0]).test([d.reason,d.scene,d.target,d.message,d.usage].join(' ')));const inst=d.kind==='純音樂';const title=(d.target==='自己'?'給自己的':d.target==='其他'?'心中的':'給'+d.target+'的')+d.message.split('與')[0];return {songTitle:title,sourceLabel:'創作意圖：'+p[1],bpm:p[2],moods:p[3].split('、'),keyHarmony:p[5],chordProgression:p[6],timeSignature:'4/4',groovePocket:'自然穩定律動',emotionalArc:'溫和引入 → 逐步發展 → 情感高潮 → 自然收束',melodyContour:'級進為主，高潮適度跳進',harmonyTags:['簡潔和聲','自然終止'],vocalStyle:'溫暖自然中音',vocalRange:'舒適中音域',chestRatio:65,vocalTechniques:'自然連音與適度顫音',vocalDiction:'清楚自然，貼近敘事',backingVocals:'高潮輕柔合音',leadInstrument:p[4].split('|')[0],playingArticulation:'自然連奏',counterMelody:'主旋律句尾輕柔應答',instruments:p[4].split('|'),bassAndPercussion:'依情緒配置低音及輕重節奏',arrangementDensity:'由簡至豐，再自然收束',mixingStyle:'溫暖清晰、自然動態',reverbLevel:35,stereoImaging:'主旋律居中，伴奏適度展寬',dynamicContrast:'隨情緒循序增加',formStructure:inst?['前奏 Intro','主題 A','發展 B','主題再現 A','尾奏 Outro']:['前奏 Intro','主歌 A','副歌 B','主歌 A2','橋段 Bridge','副歌 B2','尾奏 Outro'],sectionTimeline:'依段落自然發展',hookAndMotif:'簡短可辨識的核心動機',climaxDesign:'最後主題或副歌逐步堆疊',lyricPattern:'自然短句，符合語意',rhymeAndProsody:'自然押韻，避免勉強',themeCategory:d.message,selectedKeywords:[d.reason,d.scene,d.target,d.message],finalStyle:p[7]+', '+p[2]+' BPM, '+p[5]+', '+(inst?'instrumental, no vocals':({國語:'Mandarin',台語:'Taiwanese Hokkien',英語:'English',日語:'Japanese',韓語:'Korean'}[d.lang]||'')+' heartfelt vocals')};}
+const schema=local(), allowed=Object.keys(schema).concat('generatedLyrics');
+function prompt(){let d=read();return '你是作曲家與 Suno 編曲設計師。根據創作意圖設計原創作品。\n'+JSON.stringify(d,null,2)+'\n請回傳純 JSON 物件，不要 Markdown。使用以下欄位及型別，bpm 20–300，百分比 0–100，finalStyle 為英文且不超過1000字元，所有其他文字使用繁體中文；generatedLyrics 依指定語言及 Suno 段落標籤創作，純音樂為空字串。範例欄位（請重新設計內容）：\n'+JSON.stringify({...schema,generatedLyrics:''},null,2);}
+function preview(raw,source){if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('需要 JSON 物件');let out={};for(const k of allowed){if(!(k in raw))continue;let v=raw[k],ref=k==='generatedLyrics'?'':schema[k];if(Array.isArray(ref)){if(!Array.isArray(v)||v.some(x=>typeof x!=='string'))throw Error(k+' 必須為文字陣列');}else if(typeof v!==typeof ref)throw Error(k+' 型別錯誤');if(typeof v==='number'&&(!Number.isFinite(v)||v<(k==='bpm'?20:0)||v>(k==='bpm'?300:100)))throw Error(k+' 超出範圍');if(typeof v==='string'&&v.length>(k==='finalStyle'?1000:12000))throw Error(k+' 過長');out[k]=v;}if(!Object.keys(out).length)throw Error('沒有可回填欄位');proposal={out,source,context:JSON.stringify(read())};$('i36preview').textContent=source+'\n'+Object.entries(out).map(([k,v])=>k+'：'+(Array.isArray(v)?v.join('、'):v)).join('\n');$('i36apply').disabled=false;}
+$('i36local').onclick=()=>preview(local(),'本機範本推估（非 AI 實測；不生成歌詞）');$('i36copy').onclick=()=>fallbackCopyText(prompt(),'創作意圖指令');$('i36chat').onclick=()=>window.open('https://chatgpt.com','_blank','noopener');$('i36gem').onclick=()=>window.open('https://gemini.google.com','_blank','noopener');$('i36import').onclick=()=>{try{preview(JSON.parse($('i36json').value),'外部 AI 設計')}catch(e){alert(e.message)}};$('i36clear').onclick=invalidate;
+$('i36ai').onclick=async()=>{if(busy)return;const key=uploadedAudio.geminiApiKey.trim(),model=uploadedAudio.geminiModel,context=JSON.stringify(read());if(!key){alert('請先輸入共用 Gemini API Key，或使用本機推薦。');return}if(!confirm('將創作意圖與補充故事傳送給 Google Gemini？'))return;busy=true;$('i36ai').disabled=true;$('i36preview').textContent='Gemini 分析中…';$('i36apply').disabled=true;proposal=null;try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt()}]}],generationConfig:{responseMimeType:'application/json'}})});let j=await r.json();if(!r.ok)throw Error(j.error?.message||'HTTP '+r.status);let t=j.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('');if(!t)throw Error('AI 未回傳內容');if(context!==JSON.stringify(read()))throw Error('分析期間條件已改變，請重新分析');preview(JSON.parse(t),'Gemini AI 創作建議');}catch(e){$('i36preview').textContent='分析失敗：'+e.message+'。可改用本機推薦或外部 AI。';}finally{busy=false;$('i36ai').disabled=false;}};
+$('i36apply').onclick=()=>{if(!proposal||proposal.context!==JSON.stringify(read()))return;let d=read(),p=proposal;if(!confirm('套用推薦音樂參數？既有歌詞保留，其他對應參數會更新，可使用復原。'))return;let lyrics=state.generatedLyrics,locked=state.lyricsLocked,manual=state.lyricsManuallyEdited,finalLyrics=state.finalLyrics;let mode=(d.kind==='純音樂'?'inst':'lyric')+'_'+(d.level.startsWith('高階')?'adv':'basic');setMode(mode);for(const [k,v] of Object.entries(p.out)){if(k==='generatedLyrics')continue;state[k]=v;}if(d.kind!=='純音樂'){if(!locked&&!manual&&!finalLyrics&&p.out.generatedLyrics&&(!lyrics||confirm('是否以 AI 新歌詞取代目前未鎖定的歌詞？'))){state.generatedLyrics=p.out.generatedLyrics;delete state.finalLyrics;}else{state.generatedLyrics=lyrics;if(finalLyrics!==undefined)state.finalLyrics=finalLyrics;}}else{delete state.finalLyrics;}state.intent36=JSON.stringify(d);state.analysisOrigin=p.source;state.creationPurpose='intent36';last=state.intent36;goStep(1);showToast('創作意圖已套用，可繼續調整或輸出');box.open=false;};sync();
+})();
+</script>
+
 </body>
 </html>
