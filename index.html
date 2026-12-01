@@ -2888,7 +2888,7 @@
     peaks: [],
     metrics: null,
     isPlayingFile: false,
-    geminiApiKey: "",
+    geminiApiKey: (() => { try { return localStorage.getItem("gemini_music_dna_key") || ""; } catch (_) { return ""; } })(),
     geminiModel: localStorage.getItem("gemini_music_dna_model") || "gemini-3-flash-preview",
     isAnalyzingGemini: false,
     lastAppliedReport: null,
@@ -3164,7 +3164,7 @@
             </tr>
             <tr style="color:var(--accent);">
               <td style="color:var(--accent); font-weight:600;"><strong>金鑰隱私保護</strong></td>
-              <td style="color:var(--accent); font-weight:600;">金鑰只保留於當次頁面記憶體，不寫入原始碼或作品 JSON。重新整理後須重新輸入。公開服務應使用後端代理。</td>
+              <td style="color:var(--accent); font-weight:600;">金鑰保存在目前瀏覽器的本機儲存空間，新作品及重新整理後仍保留；清空金鑰欄位即可移除。不寫入原始碼或作品 JSON。共用裝置請勿保留金鑰，公開服務應使用後端代理。</td>
             </tr>
           </tbody>
         </table>
@@ -3201,7 +3201,7 @@
             <tr>
               <td><strong>軌道 B：Gemini 3.1 Pro 深度元素解析</strong><br><span style="font-size:12px;color:#a0a0a0;">上傳音檔由 AI 聽寫歌詞、分析細部和聲與配器</span></td>
               <td><strong style="color:var(--accent);">✅ 需自行填入</strong></td>
-              <td>為保護您的額度不被公開網頁爬蟲盜用，每位訪客若想直接使用網頁內建的軌道 B，需輸入他們自己的金鑰（只保留於當次頁面記憶體）；若訪客沒有金鑰，亦可改用頁籤 2 的「對話框指令法」。</td>
+              <td>為保護您的額度不被公開網頁爬蟲盜用，每位訪客若想直接使用網頁內建的軌道 B，需輸入他們自己的金鑰（保存在各自瀏覽器的本機儲存空間，清空欄位即可移除）；若訪客沒有金鑰，亦可改用頁籤 2 的「對話框指令法」。</td>
             </tr>
           </tbody>
         </table>
@@ -3828,7 +3828,13 @@
 
   function saveApiKey(val) {
     uploadedAudio.geminiApiKey = val;
-    localStorage.removeItem("gemini_music_dna_key");
+    try {
+      if (val.trim()) localStorage.setItem("gemini_music_dna_key", val.trim());
+      else localStorage.removeItem("gemini_music_dna_key");
+    } catch (_) { console.warn("無法使用瀏覽器金鑰儲存空間"); }
+    document.querySelectorAll('#i36key, input[oninput="saveApiKey(this.value)"]').forEach(el => {
+      if (el !== document.activeElement) el.value = val;
+    });
   }
 
   function saveGeminiModel(val) {
@@ -5050,7 +5056,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
             ${renderMedia35()}
             <div class="byok-notice">
-              <span>🔒 <strong>隱私與模型說明：</strong>預設模型為 <code>gemini-3-flash-preview</code>（可於選單切換至 3.1 Pro）；金鑰僅保留於當次頁面記憶體；公開多人使用應透過後端代理。</span>
+              <span>🔒 <strong>隱私與模型說明：</strong>預設模型為 <code>gemini-3-flash-preview</code>（可於選單切換至 3.1 Pro）；金鑰保存在目前瀏覽器，新作品及重新整理後仍保留；清空欄位即可移除；公開多人使用應透過後端代理。</span>
               <span>
                 <a onclick="openGuideModal('apikey')">如何取得 API Key？</a> ｜ 
                 <a onclick="openGuideModal('permissions')">多人共用權限說明</a>
@@ -7256,7 +7262,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   if(box){
     var nb=document.createElement("button"); nb.className="btn-secondary"; nb.textContent="🆕 新作品";
     nb.title="清除自動儲存並回到預設範例";
-    nb.onclick=function(){if(confirm("確定清除目前進度並重新開始？")){resetting=true;window.v34Resetting=true;clearTimeout(timer);safe(function(){localStorage.removeItem(KEY)});location.reload()}};
+    nb.onclick=function(){if(confirm("確定清除目前作品進度並重新開始？Gemini API Key 將保留。")){resetting=true;window.v34Resetting=true;clearTimeout(timer);safe(function(){localStorage.removeItem(KEY)});location.reload()}};
     box.insertBefore(nb,box.firstChild);
   }
   markVisited(); renderFlowBar();
@@ -7488,7 +7494,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 const lists={reason:'情感表達|自我療癒|回憶紀錄|愛情表達|親情表達|友情表達|祝福他人|鼓勵他人|感恩致謝|信仰表達|故事敘述|紀念追思|娛樂休閒|藝術探索|教育學習|商業宣傳|多媒體創作|社會關懷|夢想與願景|個人成長|其他',scene:'日常生活|清晨|午後咖啡|雨天|深夜獨處|睡前|旅行|運動|生日|婚禮|結婚週年|新生兒誕生|畢業|入學|就業|升遷|退休|搬家|久別重逢|離別|失戀|追思|生病與康復|人生低潮|重新出發|達成夢想|春節|中秋節|聖誕節|跨年|母親節|父親節|情人節|教會聚會|復活節|公司活動|公益活動|故事創作|其他',target:'自己|愛人／伴侶|父母|母親|父親|孩子|家人|朋友|老師|學生|同事|上帝／耶穌|需要安慰的人|想念的人|寵物|社會大眾|顧客|遊戲玩家|故事角色|其他',message:'愛與陪伴|感謝與珍惜|祝福與平安|勇氣與希望|安慰與療癒|道歉與原諒|思念與回憶|歡樂與喜悅|信心與恩典|生命與反思|自由與夢想|知識與智慧|和平與關懷|冒險與奇幻|其他',usage:'自己聆聽|親友贈禮|教會敬拜|個人靈修|生日歌曲|婚禮歌曲|YouTube 影片|短影片|電影配樂|繪本配樂|動畫配樂|遊戲配樂|教育學習|品牌廣告|睡眠冥想|活動音樂|其他',kind:'含歌詞歌曲|純音樂',level:'零基礎（智慧推薦）|初階（手動調整）|高階（專業參數）',lang:'國語|台語|英語|日語|韓語|其他'};
 const labels={reason:'1 為什麼想作曲？',scene:'2 在什麼情境？',target:'3 想作曲給誰？',message:'4 想傳達什麼？',usage:'5 音樂使用場合',kind:'6 作品類型',level:'7 創作層級',lang:'8 演唱語言'};
 const defaults=Object.fromEntries(Object.entries(lists).map(([k,v])=>[k,v.split('|')[0]]));defaults.story='';
-const box=document.createElement('details');box.id='intent36';box.innerHTML='<summary>🧭 創作意圖智慧導航（零基礎／初階／高階）</summary><small>先選擇生活化條件，再推薦音樂。Gemini 自動分析經首次授權後直接回填；本機推薦仍需確認。</small><div class="i36grid" id="i36fields"></div><div class="i36actions"><button class="btn-secondary" data-fixed-role="go" id="i36local">本機智慧推薦（免 API）</button><button class="btn-secondary" data-fixed-role="ai" id="i36ai">Gemini 深度設計</button><button class="btn-secondary" data-fixed-role="out" id="i36copy">複製 AI 指令</button><button class="btn-secondary" id="i36chat">開啟 ChatGPT</button><button class="btn-secondary" id="i36gem">開啟 Gemini</button></div><details><summary>共用 Gemini API 設定</summary><div class="i36grid"><label>API Key<input id="i36key" type="password" autocomplete="off" class="text-input" placeholder="沿用多媒體分析金鑰"></label><label>模型<input id="i36model" class="text-input" placeholder="Gemini 模型名稱"></label></div><small>金鑰僅存於本次網頁記憶體。首次授權後，音檔與文件上傳將自動分析並回填；可能消耗 Gemini 額度。</small></details><details><summary>外部 AI JSON 回填</summary><textarea id="i36json" class="textarea-input" placeholder="貼上外部 AI 回傳的純 JSON"></textarea><button class="btn-secondary" id="i36import">預覽 JSON 設計</button></details><pre id="i36preview" aria-live="polite">尚未推薦。請先選擇創作條件。</pre><div class="i36actions"><button class="btn-primary" data-fixed-role="go" id="i36apply" disabled>確認套用至音樂工作區</button><button class="btn-secondary" id="i36clear">清除推薦</button></div>';
+const box=document.createElement('details');box.id='intent36';box.innerHTML='<summary>🧭 創作意圖智慧導航（零基礎／初階／高階）</summary><small>先選擇生活化條件，再推薦音樂。Gemini 自動分析經首次授權後直接回填；本機推薦仍需確認。</small><div class="i36grid" id="i36fields"></div><div class="i36actions"><button class="btn-secondary" data-fixed-role="go" id="i36local">本機智慧推薦（免 API）</button><button class="btn-secondary" data-fixed-role="ai" id="i36ai">Gemini 深度設計</button><button class="btn-secondary" data-fixed-role="out" id="i36copy">複製 AI 指令</button><button class="btn-secondary" id="i36chat">開啟 ChatGPT</button><button class="btn-secondary" id="i36gem">開啟 Gemini</button></div><details><summary>共用 Gemini API 設定</summary><div class="i36grid"><label>API Key<input id="i36key" type="password" autocomplete="off" class="text-input" placeholder="沿用多媒體分析金鑰"></label><label>模型<input id="i36model" class="text-input" placeholder="Gemini 模型名稱"></label></div><button type="button" class="btn-secondary" id="i36forgetkey">清除已記住的 API Key</button><small>金鑰保存在目前瀏覽器，新作品及重新整理後仍保留。清空欄位即可移除；共用裝置請勿保留金鑰。首次授權後，音檔與文件上傳將自動分析並回填；可能消耗 Gemini 額度。</small></details><details><summary>外部 AI JSON 回填</summary><textarea id="i36json" class="textarea-input" placeholder="貼上外部 AI 回傳的純 JSON"></textarea><button class="btn-secondary" id="i36import">預覽 JSON 設計</button></details><pre id="i36preview" aria-live="polite">尚未推薦。請先選擇創作條件。</pre><div class="i36actions"><button class="btn-primary" data-fixed-role="go" id="i36apply" disabled>確認套用至音樂工作區</button><button class="btn-secondary" id="i36clear">清除推薦</button></div>';
 document.getElementById('v34-entry').after(box);const $=id=>document.getElementById(id), fields=$('i36fields');let proposal=null,busy=false,last='';
 for(const [k,v] of Object.entries(lists)){let l=document.createElement('label');l.textContent=labels[k];let x=document.createElement('select');x.id='i36_'+k;x.dataset.inlineDropdown='true';v.split('|').forEach(t=>x.add(new Option(t,t)));l.append(x);fields.append(l);}
 let l=document.createElement('label');l.className='i36wide';l.textContent='9 補充故事、對象名稱或自訂條件（選填）';let story=document.createElement('textarea');story.id='i36_story';story.className='textarea-input';story.rows=3;story.maxLength=3000;story.placeholder='例如：想送母親一首溫暖的歌，感謝她多年來的照顧。';l.append(story);fields.append(l);
@@ -7497,7 +7503,7 @@ function sync(){let x;try{x=JSON.parse(state.intent36||'{}')}catch(e){x={}};for(
 function invalidate(){proposal=null;$('i36apply').disabled=true;$('i36preview').textContent='條件已修改，請重新推薦。';}
 fields.addEventListener('input',()=>{state.intent36=JSON.stringify(read());last=state.intent36;$('i36_lang').disabled=$('i36_kind').value==='純音樂';invalidate()});fields.addEventListener('change',()=>{state.intent36=JSON.stringify(read());last=state.intent36;invalidate()});
 const oldRender=window.renderPanel;window.renderPanel=function(){oldRender();if((state.intent36||'')!==last){sync();invalidate()}if(document.activeElement!==$('i36key'))$('i36key').value=uploadedAudio.geminiApiKey;if(document.activeElement!==$('i36model'))$('i36model').value=uploadedAudio.geminiModel;};
-$('i36key').oninput=e=>saveApiKey(e.target.value);$('i36model').onchange=e=>saveGeminiModel(e.target.value.trim());box.addEventListener('toggle',()=>{if(box.open){$('i36key').value=uploadedAudio.geminiApiKey;$('i36model').value=uploadedAudio.geminiModel}});
+$('i36key').oninput=e=>saveApiKey(e.target.value);$('i36forgetkey').onclick=()=>{if(confirm('確定清除本機記住的 Gemini API Key？')){saveApiKey('');$('i36key').value='';showToast('已清除 API Key');}};$('i36model').onchange=e=>saveGeminiModel(e.target.value.trim());box.addEventListener('toggle',()=>{if(box.open){$('i36key').value=uploadedAudio.geminiApiKey;$('i36model').value=uploadedAudio.geminiModel}});
 const profiles=[['療癒|安慰|睡眠|睡前|追思','Ambient piano',60,'平靜、柔和','柔和鋼琴|大提琴|環境合成器','C Major','I - vi - IV - V','soft ambient piano, gentle cello, spacious warm reverb'],['信仰|敬拜|靈修|上帝|耶穌','Contemporary Worship',78,'信心、盼望','原聲平台鋼琴|木吉他|弦樂|鼓組','D Major','I - V - vi - IV','contemporary worship, warm piano, acoustic guitar, gradual uplifting build'],['鼓勵|勇氣|夢想|運動|重新出發','Inspirational Pop Rock',116,'堅定、激昂','電吉他|鋼琴|電貝斯|鼓組','G Major','I - V - vi - IV','inspirational pop rock, driving drums, electric guitar, uplifting chorus'],['生日|祝福|喜悅|慶祝|娛樂|商業','Uplifting Pop',110,'明亮、歡樂','鋼琴|木吉他|貝斯|鼓組','C Major','I - IV - V - vi','bright uplifting pop, catchy rhythmic hooks, warm acoustic guitar'],['電影|繪本|動畫|遊戲|故事|多媒體','Cinematic Soundtrack',86,'詩意、敘事','原聲平台鋼琴|交響弦樂|長笛|大提琴','D Minor','i - VI - III - VII','cinematic storytelling, expressive strings, piano, woodwinds, evolving orchestration'],['教育|知識','Educational Pop',100,'輕快、清晰','鋼琴|木吉他|打擊樂','C Major','I - IV - V','simple memorable educational pop, clear rhythm, acoustic instruments'],['愛情|伴侶|婚禮|思念|離別|回憶','Romantic Ballad',76,'深情、懷念','原聲平台鋼琴|小提琴|木吉他','G Major','I - vi - IV - V','romantic acoustic ballad, expressive violin, intimate piano'],['.*','Warm Acoustic Pop',84,'溫暖、真誠','原聲平台鋼琴|木吉他|弦樂','C Major','I - V - vi - IV','warm acoustic pop, gentle piano, acoustic guitar, expressive strings']];
 function local(){const d=read();const p=profiles.find(p=>new RegExp(p[0]).test([d.reason,d.scene,d.target,d.message,d.usage].join(' ')));const inst=d.kind==='純音樂';const title=(d.target==='自己'?'給自己的':d.target==='其他'?'心中的':'給'+d.target+'的')+d.message.split('與')[0];return {songTitle:title,sourceLabel:'創作意圖：'+p[1],bpm:p[2],moods:p[3].split('、'),keyHarmony:p[5],chordProgression:p[6],timeSignature:'4/4',groovePocket:'自然穩定律動',emotionalArc:'溫和引入 → 逐步發展 → 情感高潮 → 自然收束',melodyContour:'級進為主，高潮適度跳進',harmonyTags:['簡潔和聲','自然終止'],vocalStyle:'溫暖自然中音',vocalRange:'舒適中音域',chestRatio:65,vocalTechniques:'自然連音與適度顫音',vocalDiction:'清楚自然，貼近敘事',backingVocals:'高潮輕柔合音',leadInstrument:p[4].split('|')[0],playingArticulation:'自然連奏',counterMelody:'主旋律句尾輕柔應答',instruments:p[4].split('|'),bassAndPercussion:'依情緒配置低音及輕重節奏',arrangementDensity:'由簡至豐，再自然收束',mixingStyle:'溫暖清晰、自然動態',reverbLevel:35,stereoImaging:'主旋律居中，伴奏適度展寬',dynamicContrast:'隨情緒循序增加',formStructure:inst?['前奏 Intro','主題 A','發展 B','主題再現 A','尾奏 Outro']:['前奏 Intro','主歌 A','副歌 B','主歌 A2','橋段 Bridge','副歌 B2','尾奏 Outro'],sectionTimeline:'依段落自然發展',hookAndMotif:'簡短可辨識的核心動機',climaxDesign:'最後主題或副歌逐步堆疊',lyricPattern:'自然短句，符合語意',rhymeAndProsody:'自然押韻，避免勉強',themeCategory:d.message,selectedKeywords:[d.reason,d.scene,d.target,d.message],finalStyle:p[7]+', '+p[2]+' BPM, '+p[5]+', '+(inst?'instrumental, no vocals':({國語:'Mandarin',台語:'Taiwanese Hokkien',英語:'English',日語:'Japanese',韓語:'Korean'}[d.lang]||'')+' heartfelt vocals')};}
 const schema=local(), allowed=Object.keys(schema).concat('generatedLyrics');
