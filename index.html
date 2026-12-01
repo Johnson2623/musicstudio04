@@ -2847,7 +2847,7 @@
     timeSignature: "4/4 拍（Rubato 彈性律動）",
     groovePocket: "延遲後拍（Laid-back）＋副歌前微漸慢（Ritardando）",
     moods: ["深沉哀婉", "懷舊電影感"],
-    moodDropdownVal: "深沉哀婉",
+    moodDropdownVal: "",
     emotionalArc: "低吟壓抑 → 副歌八度爆發 → 尾奏留白餘韻",
     keyHarmony: "B 大調轉關係小調（Modal Mixture）",
     chordProgression: "I - V/7 - vi - IV - ii7 - V7sus4 - V7",
@@ -4326,7 +4326,7 @@
       return;
     }
 
-    if(!confirm("文章或 PDF 將傳送至 Google Gemini API，可能產生費用。繼續？"))return;
+    if((uploadedAudio.geminiModel || "gemini-3-flash-preview") === "gemini-3.1-pro-preview" && !confirm("文章或 PDF 將傳送至 Google Gemini API，可能產生費用。繼續？"))return;
     articleSource.isGenerating = true;
     renderPanel();
 
@@ -5257,9 +5257,8 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               ${renderOptionAiBadge([9, 10])}
               ${(() => {
                 const moodOpts = (sys.moodOptions && sys.moodOptions.length) ? sys.moodOptions : allMoods;
-                const currMood = (state.moodDropdownVal && moodOpts.includes(state.moodDropdownVal))
-                  ? state.moodDropdownVal
-                  : (moodOpts.find(m => !state.moods.includes(m)) || moodOpts[0]);
+                // The dropdown adds moods; selected moods are displayed separately below.
+                const currMood = "";
                 return `
                   <div class="section-label subgenre-select-label" style="font-size:13px; margin-top:4px;">
                     請選擇「${escapeHtml(sys.name)}」常用情緒氛圍（共 ${moodOpts.length} 種選項，選取即加入複選）
@@ -5268,6 +5267,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
                     <select id="moodSelectDropdown" class="select-input" style="flex:1; min-width:210px; margin-bottom:0;"
                             aria-label="請選擇「${escapeAttr(sys.name)}」常用情緒氛圍"
                             onchange="addMoodFromDropdown(this.value)">
+                      <option value="" selected></option>
                       ${moodOpts.map((m, i) => {
                         const active = state.moods.includes(m);
                         return `<option value="${escapeAttr(m)}" ${currMood === m ? 'selected' : ''}>${String(i + 1).padStart(2, '0')}. ${active ? '✓ ' : ''}${escapeHtml(m)}</option>`;
@@ -5852,7 +5852,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
   function addMoodFromDropdown(moodVal) {
     if (!moodVal) return;
-    state.moodDropdownVal = moodVal;
+    state.moodDropdownVal = "";
     if (!state.moods.includes(moodVal)) {
       state.moods.push(moodVal);
       renderPanel();
@@ -5866,7 +5866,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
   function addCurrentDropdownMood() {
     const sel = document.getElementById("moodSelectDropdown");
-    const moodVal = sel ? sel.value : state.moodDropdownVal;
+    const moodVal = sel ? sel.value : "";
     if (moodVal) addMoodFromDropdown(moodVal);
   }
 
@@ -7163,6 +7163,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
       listEl.innerHTML = "";
       Array.from(sel.options).forEach((opt, idx) => {
+        if (sel.id === "moodSelectDropdown" && !opt.value) return;
         const itemBtn = document.createElement("button");
         itemBtn.type = "button";
         const isSel = (idx === sel.selectedIndex);
