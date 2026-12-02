@@ -7712,13 +7712,14 @@ quickButton42.onclick=async()=>{
   // Retain the current workspace until the user explicitly applies the result.
   if(state.mode!==mode){setMode(mode);}
   if(d.kind==='純音樂')$('c40task').value='music';
+  else {$('c40task').value='lyrics';$('c41format').value='lyrics';}
   $('c40source').value='selected';$('c41lyricsource').value='music';
   runExpert38();
   if(!proposal||proposal.context!==JSON.stringify(read())||!proposal.source.startsWith('本機專家'))throw Error($('i36preview').textContent||'本機分析沒有產生有效方案');
   collab40.open=true;
   refresh40();
   const copied=await copyComplete42();
-  quickStatus42.textContent=copied?'✓ 本機分析完成，已選取第一順位方案、更新完整 AI 指令並複製。可直接貼到 ChatGPT／Gemini。':'本機分析及指令生成完成；剪貼簿權限不足，請手動複製已選取的完整指令。';
+  quickStatus42.textContent=copied?'✓ 本機分析完成，已選取第一順位方案、更新完整 AI 指令並複製。可直接貼到 ChatGPT／Gemini；含歌詞模式只要求正式歌詞，不輸出 JSON。':'本機分析及指令生成完成；剪貼簿權限不足，請手動複製已選取的完整指令。';
  }catch(e){quickStatus42.textContent='未完成：'+e.message;}
  finally{quickButton42.disabled=false;}
 };
