@@ -7732,6 +7732,19 @@ box.addEventListener('change',()=>{refresh40();validated40=null;$('c40apply').di
  if(!box.open){box.classList.add('intent36-compact');update();return;}
  e.preventDefault();box.classList.toggle('intent36-compact');update();
  });
+ // Expand the compact navigation when any of the first eight fields is activated.
+ const fields=box.querySelector('#i36fields');
+ const activate=(e)=>{
+   const label=e.target.closest('label:not(.i36wide)');
+   if(!label||label.parentElement!==fields)return;
+   if(box.classList.contains('intent36-compact')){
+     box.classList.remove('intent36-compact');update();
+   }
+ };
+ fields.addEventListener('click',activate,true);
+ fields.addEventListener('focusin',activate);
+ fields.addEventListener('change',activate);
+
 })();
 </script>
 </body>
